@@ -19,7 +19,7 @@ clearly a front-end demo (no payment is taken).
 | `script.js` | All custom JavaScript: Three.js hero slider, shade selection, quick-view modal, cart, checkout demo |
 | `assets/hero-fallback.png` | The hero / recommended product image that was embedded in the original HTML |
 | `assets/tutorial-complete.mp4` | The 40-second complete water-drop necklace tutorial (your brand tutorial) |
-| `assets/tutorial-water-drop.mp4` | A 10-second water-drop necklace clip used in the Complete Your Look section |
+| `assets/tutorial-water-drop.mp4` | A 10-second water-drop necklace clip (portrait, 832x1104) used in the Complete Your Look section — shown at its natural aspect ratio, not cropped |
 | `README.md` | This file |
 
 Tailwind CSS and Three.js are loaded from their CDNs (see `index.html`), and
