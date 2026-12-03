@@ -1,0 +1,830 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Resin Room — Discover. Design. Wear.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'champagne': '#C4A477',
+        'warm-champagne': '#F4EAE5',
+        'blush-nude': '#EAD2D8',
+        'dusty-rose': '#D6A0AF',
+        'rosewood': '#B85C78',
+        'deep-rosewood': '#8F405B',
+        'plum-charcoal': '#30232D',
+        'swatch-transparent': '#E8EEF2',
+        'swatch-golden': '#D4AF5A',
+        'swatch-purple': '#C3A6E8',
+        'swatch-pink': '#E695A8',
+        'light-primary': '#8F405B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B85C78',
+        'light-on-primary-container': '#0C0C0C',
+        'light-secondary': '#785B32',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F4EAE5',
+        'light-on-secondary-container': '#211D22',
+        'light-background': '#F4EAE5',
+        'light-on-background': '#211D22',
+        'light-surface': '#F4EAE5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EAD2D8',
+        'light-surface-container': '#D6A0AF',
+        'light-surface-container-high': '#30232D',
+        'light-on-surface': '#211D22',
+        'light-on-surface-variant': '#473B44',
+        'light-outline': '#8B7D88',
+        'light-outline-variant': '#D2B7C0',
+        'light-inverse-surface': '#8F405B',
+        'light-inverse-on-surface': '#F4EAE5',
+        'dark-primary': '#C4A477',
+        'dark-on-primary': '#211D22',
+        'dark-background': '#211D22',
+        'dark-on-background': '#F4EAE5',
+        'dark-surface': '#211D22',
+        'dark-surface-container-low': '#30232D',
+        'dark-surface-container': '#3A2B36',
+        'dark-on-surface': '#F4EAE5',
+        'dark-on-surface-variant': '#D8CDD4',
+        'dark-outline': '#665561',
+        'dark-outline-variant': '#463742',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '72px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['54px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['38px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-price': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- STICKY EXHIBITION HEADER (Warm Champagne #F4EAE5 with Rosewood Pink & Dark Charcoal) -->
+    <header class="sticky top-0 z-50 bg-warm-champagne text-light-on-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="#hero-exhibition" class="flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded-full border-2 border-light-primary text-light-primary inline-flex items-center justify-center font-display text-title-lg" aria-hidden="true">R</span>
+          <div class="flex flex-col">
+            <span class="font-display text-title-lg text-light-on-surface leading-none" data-design-text-token="title-lg">THE RESIN ROOM</span>
+            <span class="font-mono text-mono-sm text-light-primary hidden sm:inline" data-design-text-token="mono-sm">Discover. Design. Wear.</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="#hero-exhibition" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Exhibition</a>
+          <a href="#resin-room" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">The Resin Room</a>
+          <a href="#categories" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Categories</a>
+          <a href="#featured" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Collection</a>
+          <a href="#about" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">About</a>
+          <a href="#reviews" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Reviews</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="#cart-checkout" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-lg hover:bg-rosewood transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-champagne" aria-hidden="true">shopping_bag</span>
+            <span id="header-cart-count" class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">Cart (0)</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 1. HERO SECTION: 3D FLOATING PRODUCT SLIDER (Dark Charcoal #211D22 Unchanged) -->
+      <section id="hero-exhibition" class="relative bg-dark-surface text-dark-on-surface min-h-[680px] flex flex-col justify-between py-gutter-xl px-gutter-md md:px-page-margin border-b border-dark-outline-variant overflow-hidden">
+        <!-- Top Minimal Header Line (Outside Central 3D Product) -->
+        <div class="max-w-7xl w-full mx-auto flex items-center justify-between gap-gutter-md z-10">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-champagne" data-design-text-token="mono-sm">DIGITAL JEWELLERY SHOWROOM</span>
+            <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-dark-on-surface" data-design-text-token="headline-lg">
+              Jewellery, Reimagined
+            </h1>
+          </div>
+          <span id="hero-slide-counter" class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">
+            Resin Necklace
+          </span>
+        </div>
+
+        <!-- Central 3D Three.js Stage (Only ONE floating 3D piece at a time, centered, no box) -->
+        <div id="hero-stage-container" class="relative max-w-4xl w-full mx-auto h-[420px] md:h-[480px] flex items-center justify-center my-gutter-md">
+          <div id="hero-3d-loader" class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <span class="font-mono text-mono-sm text-champagne" data-design-text-token="mono-sm">Loading 3D Exhibition...</span>
+          </div>
+
+          <canvas id="hero-three-canvas" aria-label="Interactive 3D Floating Resin Jewellery — Drag to rotate 360 degrees"></canvas>
+
+          <img id="hero-3d-fallback" src="assets/hero-fallback.png" alt="Floating Crystal Resin Jewellery" style="mix-blend-mode: lighten;" class="hidden max-h-[380px] md:max-h-[440px] w-auto object-contain">
+
+          <!-- Previous / Next Arrows (Outside Central Product) -->
+          <button id="hero-prev-btn" type="button" aria-label="Previous 3D jewellery piece" class="absolute left-0 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface inline-flex items-center justify-center hover:border-champagne transition-colors duration-state-change z-10">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_left</span>
+          </button>
+          <button id="hero-next-btn" type="button" aria-label="Next 3D jewellery piece" class="absolute right-0 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface inline-flex items-center justify-center hover:border-champagne transition-colors duration-state-change z-10">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+
+        <!-- Bottom Controls (Slide Indicators + 4 Crystal Swatches + Reset View + Explore Jewellery CTA) -->
+        <div class="max-w-7xl w-full mx-auto flex flex-col md:flex-row items-center justify-between gap-gutter-md z-10">
+          <div class="flex items-center gap-gutter-lg">
+            <div class="flex items-center gap-gutter-sm" role="group" aria-label="Featured 3D jewellery slides">
+              <button type="button" data-hero-dot="0" aria-label="Resin Necklace" aria-pressed="true" class="hero-dot w-8 h-2 rounded-full bg-champagne transition-colors duration-state-change"></button>
+              <button type="button" data-hero-dot="1" aria-label="Resin Bracelet" aria-pressed="false" class="hero-dot w-3 h-2 rounded-full bg-dark-outline transition-colors duration-state-change"></button>
+              <button type="button" data-hero-dot="2" aria-label="Resin Anklet" aria-pressed="false" class="hero-dot w-3 h-2 rounded-full bg-dark-outline transition-colors duration-state-change"></button>
+              <button type="button" data-hero-dot="3" aria-label="Resin Earrings" aria-pressed="false" class="hero-dot w-3 h-2 rounded-full bg-dark-outline transition-colors duration-state-change"></button>
+            </div>
+
+            <div class="flex items-center gap-gutter-xs" role="group" aria-label="Hero 3D crystal colour">
+              <button type="button" data-hero-sw="transparent" aria-label="White / Clear Crystal" aria-pressed="true" class="hero-sw w-4 h-4 rounded-full bg-swatch-transparent ring-2 ring-champagne ring-offset-2 ring-offset-dark-surface"></button>
+              <button type="button" data-hero-sw="golden" aria-label="Golden Crystal" aria-pressed="false" class="hero-sw w-4 h-4 rounded-full bg-swatch-golden border border-dark-outline"></button>
+              <button type="button" data-hero-sw="purple" aria-label="Light Purple Crystal" aria-pressed="false" class="hero-sw w-4 h-4 rounded-full bg-swatch-purple border border-dark-outline"></button>
+              <button type="button" data-hero-sw="pink" aria-label="Floral Pink Crystal" aria-pressed="false" class="hero-sw w-4 h-4 rounded-full bg-swatch-pink border border-dark-outline"></button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-md">
+            <button id="hero-reset-view" type="button" class="font-mono text-mono-sm text-dark-on-surface-variant hover:text-champagne transition-colors duration-state-change" data-design-text-token="mono-sm">
+              Reset View
+            </button>
+            <button id="hero-autoplay-toggle" type="button" class="font-mono text-mono-sm text-dark-on-surface-variant hover:text-champagne transition-colors duration-state-change" data-design-text-token="mono-sm">
+              Auto-Play: On
+            </button>
+            <a href="#featured" class="inline-flex items-center gap-gutter-xs rounded-full bg-dark-primary text-dark-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg hover:bg-blush-nude transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Explore Jewellery</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_downward</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. THE RESIN ROOM: CREATE YOUR OWN JEWELLERY (Warm Champagne #F4EAE5) -->
+      <section id="resin-room" class="py-section px-gutter-md md:px-page-margin bg-warm-champagne border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">THE RESIN ROOM ATELIER</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+                Discover. Design. Wear.
+              </h2>
+            </div>
+
+            <!-- Interactive Feature Tabs -->
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="The Resin Room interactive tools">
+              <button type="button" data-room-tab="quiz" aria-selected="true" class="room-tab-btn rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-lg transition-colors duration-state-change">
+                Discover Your Colour
+              </button>
+              <button type="button" data-room-tab="studio" aria-selected="false" class="room-tab-btn rounded-full bg-blush-nude border border-light-outline-variant text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-lg hover:border-light-primary transition-colors duration-state-change">
+                Create Your Own
+              </button>
+              <button type="button" data-room-tab="tryon" aria-selected="false" class="room-tab-btn rounded-full bg-blush-nude border border-light-outline-variant text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-lg hover:border-light-primary transition-colors duration-state-change">
+                Virtual Try-On
+              </button>
+              <button type="button" data-room-tab="stacking" aria-selected="false" class="room-tab-btn rounded-full bg-blush-nude border border-light-outline-variant text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-lg hover:border-light-primary transition-colors duration-state-change">
+                Stacking Playground
+              </button>
+            </div>
+          </div>
+
+          <!-- PANEL A: FIND YOUR SIGNATURE RESIN SHADE (Deep Rosewood #8F405B with White/Ivory Text) -->
+          <div id="panel-quiz" class="room-panel rounded-xl bg-deep-rosewood border border-rosewood p-gutter-lg md:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+              <h3 class="font-headline text-headline-md text-white" data-design-text-token="headline-md">Find Your Signature Resin Shade</h3>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="quiz-wardrobe" class="font-label text-label-sm text-warm-champagne" data-design-text-token="label-sm">Clothing Colours</label>
+                  <select id="quiz-wardrobe" class="rounded-md bg-white border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+                    <option value="transparent">Ivory, Black &amp; Neutrals</option>
+                    <option value="golden">Earth Tones &amp; Festive Gold</option>
+                    <option value="purple">Lavender, Lilac &amp; Cool Tones</option>
+                    <option value="pink">Blush, Rose &amp; Pastels</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="quiz-style" class="font-label text-label-sm text-warm-champagne" data-design-text-token="label-sm">Personal Style</label>
+                  <select id="quiz-style" class="rounded-md bg-white border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+                    <option value="minimal">Minimalist &amp; Weightless</option>
+                    <option value="romantic">Soft &amp; Romantic</option>
+                    <option value="luminous">Sunlit Shimmer</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="quiz-piece" class="font-label text-label-sm text-warm-champagne" data-design-text-token="label-sm">Preferred Piece</label>
+                  <select id="quiz-piece" class="rounded-md bg-white border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+                    <option value="necklace">Necklace (Rs. 450)</option>
+                    <option value="bracelet">Bracelet (Rs. 300)</option>
+                    <option value="anklet">Anklet (Rs. 300)</option>
+                    <option value="earrings">Earrings (Rs. 550)</option>
+                  </select>
+                </div>
+              </div>
+              <button id="quiz-submit-btn" type="button" class="self-start rounded-full bg-warm-champagne text-light-on-surface px-gutter-xl py-gutter-sm font-label text-label-lg hover:bg-blush-nude transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Discover More</span>
+              </button>
+            </div>
+
+            <div class="lg:col-span-5 flex items-center gap-gutter-md">
+              <div class="relative w-32 h-40 shrink-0 flex items-center justify-center">
+                <img id="quiz-result-img" src="assets/hero-fallback.png" alt="Recommended resin jewellery" class="resin-tint-img w-full h-full object-contain" style="mix-blend-mode: lighten; filter: contrast(1.32) brightness(1.22);">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-warm-champagne" data-design-text-token="mono-sm">YOUR MATCH</span>
+                <h4 id="quiz-result-title" class="font-title text-title-lg text-white" data-design-text-token="title-lg">White / Clear Crystal Necklace</h4>
+                <p id="quiz-result-desc" class="font-body text-body-md text-warm-champagne" data-design-text-token="body-md">Pure transparent crystal resin drops on fine invisible thread for effortless daily wear.</p>
+                <button id="quiz-add-btn" type="button" class="self-start mt-gutter-xs rounded-full bg-dark-primary text-dark-on-primary px-gutter-md py-gutter-xs font-label text-label-sm hover:bg-warm-champagne transition-colors duration-state-change">
+                  Add to Cart · Rs. 450
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL B: CREATE YOUR OWN JEWELLERY (3D Studio) -->
+          <div id="panel-studio" class="room-panel hidden rounded-xl bg-blush-nude border border-light-outline-variant p-gutter-lg md:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-6 h-80 md:h-96 rounded-lg bg-dark-surface relative overflow-hidden">
+              <canvas id="studio-three-canvas" aria-label="Custom 3D Jewellery Studio Preview — Drag to rotate 360 degrees"></canvas>
+              <span id="studio-preview-badge" class="absolute bottom-gutter-md left-gutter-md rounded-full bg-dark-surface-container border border-dark-outline-variant px-gutter-md py-gutter-xs font-mono text-mono-sm text-dark-on-surface" data-design-text-token="mono-sm">
+                Necklace · White / Clear Crystal · Pure Transparent
+              </span>
+            </div>
+
+            <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+              <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Create Your Own Piece</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Handcrafted to order on fine transparent thread. Choose your crystal shade and drop arrangement for a weightless finish.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="studio-type" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Piece Type</label>
+                  <select id="studio-type" class="rounded-md bg-light-surface border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+                    <option value="necklace" data-price="450">Necklace — Rs. 450</option>
+                    <option value="bracelet" data-price="300">Bracelet — Rs. 300</option>
+                    <option value="anklet" data-price="300">Anklet — Rs. 300</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="studio-colour" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Crystal Colour</label>
+                  <select id="studio-colour" class="rounded-md bg-light-surface border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+                    <option value="transparent">White / Clear Crystal</option>
+                    <option value="golden">Golden Crystal</option>
+                    <option value="purple">Light Purple Crystal</option>
+                    <option value="pink">Floral Pink Crystal</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="studio-finish" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Resin Finish</label>
+                  <select id="studio-finish" class="rounded-md bg-light-surface border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+                    <option value="transparent">Pure Transparent</option>
+                    <option value="glitter">Subtle Shimmer Glitter</option>
+                  </select>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="studio-arrangement" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Drop Arrangement</label>
+                  <select id="studio-arrangement" class="rounded-md bg-light-surface border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+                    <option value="graduated">Graduated Center Drops</option>
+                    <option value="even">Evenly Spaced Dewdrops</option>
+                  </select>
+                </div>
+              </div>
+
+              <button id="studio-add-cart" type="button" class="self-start rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-gutter-sm font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Create Your Design · Rs. 450</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- PANEL C: VIRTUAL TRY-ON -->
+          <div id="panel-tryon" class="room-panel hidden rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg md:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+              <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">PERSONAL STYLING</span>
+              <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Virtual Try-On Preview</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Upload a well-lit photo of your neck, wrist, or ankle to preview how the delicate crystal drops sit on your skin.
+              </p>
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <label class="cursor-pointer rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span>Upload Your Photo</span>
+                  <input id="tryon-upload" type="file" accept="image/*" class="hidden">
+                </label>
+                <select id="tryon-piece-select" class="rounded-md bg-light-surface border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+                  <option value="../../images/resin_necklace_main.jpg">Crystal Necklace</option>
+                  <option value="../../images/resin_bracelet_main.jpg">Crystal Bracelet</option>
+                  <option value="../../images/resin_anklet_main.jpg">Crystal Anklet</option>
+                  <option value="../../images/resin_earrings_main.jpg">Crystal Earrings</option>
+                </select>
+                <select id="tryon-colour-select" class="rounded-md bg-light-surface border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface">
+                  <option value="transparent">White / Clear Crystal</option>
+                  <option value="golden">Golden Crystal</option>
+                  <option value="purple">Light Purple Crystal</option>
+                  <option value="pink">Pink Crystal</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 relative h-80 rounded-lg bg-light-surface-container border border-light-outline-variant overflow-hidden flex items-center justify-center">
+              <img id="tryon-bg-img" src="https://lh3.googleusercontent.com/aida/ALJJyrAgtuOJKHLxG8uvX9BnTCdiS1MFVPnAqDR_fThMTRSTtipO4zSuBda_z8hgZ4XHisddacwxkzJJDGL7dzfrfnJ2dtOBDWz70IjpaGfUEI_0GX4wD5f9nJyIcB8FJAoL6ElzEXMurRtCn8VXJwT1Rb7Xind1_cdtbaXo0Y8Zz9ZX7ut_qDtURclQqLvkpInZVkrZNMp0k4wdytFngsmk1JCCylNtgmqPB-Wm1qLXrquEY_3Dh6CrTYg43KRiCjE" alt="Virtual try-on canvas" class="w-full h-full object-contain bg-white">
+              <div class="resin-tint-wrap w-44 h-44 rounded-md shadow-lg border border-champagne pointer-events-none absolute">
+                <img id="tryon-overlay-img" src="https://lh3.googleusercontent.com/aida/ALJJyrAgtuOJKHLxG8uvX9BnTCdiS1MFVPnAqDR_fThMTRSTtipO4zSuBda_z8hgZ4XHisddacwxkzJJDGL7dzfrfnJ2dtOBDWz70IjpaGfUEI_0GX4wD5f9nJyIcB8FJAoL6ElzEXMurRtCn8VXJwT1Rb7Xind1_cdtbaXo0Y8Zz9ZX7ut_qDtURclQqLvkpInZVkrZNMp0k4wdytFngsmk1JCCylNtgmqPB-Wm1qLXrquEY_3Dh6CrTYg43KRiCjE" alt="Selected resin piece" class="resin-tint-img w-full h-full object-contain">
+                <div id="tryon-overlay-tint" class="resin-tint-overlay"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL D: JEWELLERY STACKING PLAYGROUND -->
+          <div id="panel-stacking" class="room-panel hidden rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg md:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+              <h3 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Jewellery Stacking Playground</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Combine matching resin pieces to build your layered look and see the combined set price.
+              </p>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+                <button type="button" data-stack-preset="necklace,bracelet" class="stack-preset-btn rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm hover:border-light-primary">Necklace + Bracelet</button>
+                <button type="button" data-stack-preset="bracelet,anklet" class="stack-preset-btn rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm hover:border-light-primary">Bracelet + Anklet</button>
+                <button type="button" data-stack-preset="necklace,earrings" class="stack-preset-btn rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm hover:border-light-primary">Necklace + Earrings</button>
+                <button type="button" data-stack-preset="necklace,bracelet,anklet,earrings" class="stack-preset-btn rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-xs font-label text-label-sm hover:border-light-primary">Complete 4-Piece Set</button>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm pt-gutter-sm">
+                <label class="flex items-center gap-gutter-xs rounded-md border border-light-outline-variant p-gutter-sm cursor-pointer">
+                  <input type="checkbox" value="necklace" data-stack-price="450" data-stack-label="Necklace" class="stack-check rounded text-light-primary" checked>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Necklace (Rs. 450)</span>
+                </label>
+                <label class="flex items-center gap-gutter-xs rounded-md border border-light-outline-variant p-gutter-sm cursor-pointer">
+                  <input type="checkbox" value="bracelet" data-stack-price="300" data-stack-label="Bracelet" class="stack-check rounded text-light-primary" checked>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Bracelet (Rs. 300)</span>
+                </label>
+                <label class="flex items-center gap-gutter-xs rounded-md border border-light-outline-variant p-gutter-sm cursor-pointer">
+                  <input type="checkbox" value="anklet" data-stack-price="300" data-stack-label="Anklet" class="stack-check rounded text-light-primary">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Anklet (Rs. 300)</span>
+                </label>
+                <label class="flex items-center gap-gutter-xs rounded-md border border-light-outline-variant p-gutter-sm cursor-pointer">
+                  <input type="checkbox" value="earrings" data-stack-price="550" data-stack-label="Earrings" class="stack-check rounded text-light-primary">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Earrings (Rs. 550)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+              <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">STACK SUMMARY</span>
+              <p id="stack-items-summary" class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Necklace + Bracelet</p>
+              <div class="flex items-baseline justify-between border-t border-light-outline-variant pt-gutter-sm">
+                <span class="font-label text-label-lg text-light-on-surface-variant" data-design-text-token="label-lg">Combined Price</span>
+                <span id="stack-total-price" class="font-mono text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">Rs. 750</span>
+              </div>
+              <button id="stack-add-cart" type="button" class="w-full rounded-full bg-light-primary text-light-on-primary py-gutter-sm font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Add Combination to Cart</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 3. SHOP BY CATEGORY (Blush Nude #EAD2D8) -->
+      <section id="categories" class="py-section px-gutter-md md:px-page-margin bg-blush-nude border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">SILHOUETTES</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+              Shop by Category
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-gutter-xl">
+            <a href="#featured" data-cat-filter="necklace" class="cat-card group flex flex-col items-center gap-gutter-md text-center">
+              <div class="resin-dark-stage w-full aspect-square p-gutter-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA3qbBqzpGgiqUb977Dw8MejtSYeT6adsnERnn16K-2ww613JLle2oBIek5ReeYRcx9PM7uMCOzF74wIoBaZPRRWjpVw7EPMTBI7NWgqSWWsCCadGjd0F91JoVOVXl3nAUOAkd-CM1g8QVFCsFtC_KHCbd-3EcOTlSxQM0OqzO9lY9fcOSjVrnoAMElRiSDUOj7r8nLPn6N-dX_EeDOqtB3H0c78neiMMV8HagjhCUXeDDVbG4JY4FPWY_bXw" alt="Resin Necklaces" class="resin-tint-img w-full h-full object-contain group-hover:scale-105 transition-transform duration-surface-enter">
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs">
+                <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Necklaces</span>
+                <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">Rs. 450</span>
+              </div>
+            </a>
+            <a href="#featured" data-cat-filter="bracelet" class="cat-card group flex flex-col items-center gap-gutter-md text-center">
+              <div class="resin-dark-stage w-full aspect-square p-gutter-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQQFR12cK1wjPDLm43fuuAQ27AHlD95Bs5JvWMtYY68NRdeYdXlpNNKG8utV3gF4LCN0dW7-K9tRpeoyvjuDRlwcQyoyF7IwuIalXfGPqA6pZ1aMedHhoCBc9123raLmF4hS1Y6hzfxAFP8PVRh3u46rznGd_Z2oH9b_sCcicMIVHFqZNf_BaAErwdgdbRhlj1X1YioHTXlvR3Cy4xA6cLEzes55bIAsFiPnV4bwmD2mUlya5WYJBn2QiP1f0" alt="Resin Bracelets" class="resin-tint-img w-full h-full object-contain group-hover:scale-105 transition-transform duration-surface-enter">
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs">
+                <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Bracelets</span>
+                <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">Rs. 300</span>
+              </div>
+            </a>
+            <a href="#featured" data-cat-filter="anklet" class="cat-card group flex flex-col items-center gap-gutter-md text-center">
+              <div class="resin-dark-stage w-full aspect-square p-gutter-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCj4DlBb7nBg7ne6oOP3T_jz2aWQpWcL9vu0wNTZ-oKnJ_0fqtfMCbkQ6EuBNs9DokFTVa3TUpF-61PT3ytQjVEId0obZjXgJ5ICF5bZaOQZDJGc_WvbB-gON2bmyAnqXzo5ztQdy9fdK927hdiT24VRDct7hTfhopYGr70YKBG7D2WBWwKWYG-sp-mUu0QteKir65lqi8_bTB-Cwi4a_nTrdQeEaC6dV6ImPW533hy4vRoA3UViyb1N6Jd" alt="Resin Anklets" class="resin-tint-img w-full h-full object-contain group-hover:scale-105 transition-transform duration-surface-enter">
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs">
+                <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Anklets</span>
+                <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">Rs. 300</span>
+              </div>
+            </a>
+            <a href="#featured" data-cat-filter="earrings" class="cat-card group flex flex-col items-center gap-gutter-md text-center">
+              <div class="resin-dark-stage w-full aspect-square p-gutter-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAHYYVTUVsfq0hi2327TLdNoF60msLHEsG-uB53f3aneh5HOA1dvjjw_yV4WxAUBdzVXosJxF1-YSL4398fmfajAIUf3Uuphy8HylzfhNeOE0xu0DO-OQrgWb7ubik0cpFL2LRyeLuiXjo7U4_9WrmSiv_jE2Zu1K883xkoJiG-AGZLt5kJQR3ckrtFEBbPfF_8hIGc80MTUSmi_lcGWcDPHvNhRvodX3E3dEOD9tE1I-a1yzkCM5Mj7BScpg" alt="Resin Earrings" class="resin-tint-img w-full h-full object-contain group-hover:scale-105 transition-transform duration-surface-enter">
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs">
+                <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Earrings</span>
+                <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">Rs. 550</span>
+              </div>
+            </a>
+            <a href="#featured" data-cat-filter="hijabpin" class="cat-card group flex flex-col items-center gap-gutter-md text-center">
+              <div class="resin-dark-stage w-full aspect-square p-gutter-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAZ1UQ6G859X6XFmArCWISe_AarwImURwLkczb4g41oDIUKDCsprSAGVNo5tKmq17lSWHLgpv3PMZPcx9Yxzq7z5L6LssABo753Xr25sif3WBgizRTQZuggtq72O6byoeUMeQ8aH5kKC5mw8m6S8UrC0qfYYP4NhE4kGvccSlPJAOvVrWFaZBqQsEQqtzf6guH7pzyyt5iBMkm5q6935apHJ-N8k4VcBdCsq12vsjEW4LEM2CxvIcGHiXJp7Q" alt="Resin Hijab Pins" class="resin-tint-img w-full h-full object-contain group-hover:scale-105 transition-transform duration-surface-enter">
+              </div>
+              <div class="flex flex-col items-center gap-gutter-xs">
+                <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Hijab Pins</span>
+                <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">Rs. 250</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. FEATURED COLLECTION (Dusty Rose #D6A0AF) -->
+      <section id="featured" class="py-section px-gutter-md md:px-page-margin bg-dusty-rose border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">HAND-POURED CRYSTAL DROPS</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+                Featured Collection
+              </h2>
+            </div>
+            <button id="reset-category-filter" type="button" class="self-start rounded-full bg-warm-champagne border border-light-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+              Shop Collection
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-gutter-xl gap-y-12 items-stretch">
+            <!-- Necklace -->
+            <article data-prod-cat="necklace" data-prod-name="Water-Drop Necklace" data-prod-price="450" data-prod-shade="White / Clear Crystal" data-prod-key="transparent" data-prod-img="../../images/hero_dark_necklace.jpg" data-prod-desc="Delicate flat-domed crystal resin droplets spaced along an ultra-fine transparent thread with a signature teardrop pendant." class="feat-card h-full flex flex-col gap-gutter-md">
+              <div class="resin-dark-stage w-full aspect-[4/5] p-gutter-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA3qbBqzpGgiqUb977Dw8MejtSYeT6adsnERnn16K-2ww613JLle2oBIek5ReeYRcx9PM7uMCOzF74wIoBaZPRRWjpVw7EPMTBI7NWgqSWWsCCadGjd0F91JoVOVXl3nAUOAkd-CM1g8QVFCsFtC_KHCbd-3EcOTlSxQM0OqzO9lY9fcOSjVrnoAMElRiSDUOj7r8nLPn6N-dX_EeDOqtB3H0c78neiMMV8HagjhCUXeDDVbG4JY4FPWY_bXw" alt="Water-Drop Necklace" class="resin-tint-img feat-img w-full h-full object-contain">
+                <div class="resin-tint-overlay"></div>
+              </div>
+              <div class="flex items-baseline justify-between gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant">
+                <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Necklace</h3>
+                <span class="font-mono text-mono-price text-light-on-surface tabular-nums" data-design-text-token="mono-price">Rs. 450</span>
+              </div>
+              <p class="feat-shade-text font-body text-body-md text-light-on-surface flex-1" data-design-text-token="body-md">White / Clear Crystal</p>
+              <div class="flex items-center gap-gutter-xs" role="group" aria-label="Crystal colour options">
+                <button type="button" data-sw="transparent" data-sw-label="White / Clear Crystal" aria-label="White / Clear Crystal" aria-pressed="true" class="feat-sw w-5 h-5 rounded-full bg-swatch-transparent ring-2 ring-champagne ring-offset-2 ring-offset-dusty-rose border border-light-outline-variant"></button>
+                <button type="button" data-sw="golden" data-sw-label="Golden Crystal" aria-label="Golden Crystal" aria-pressed="false" class="feat-sw w-5 h-5 rounded-full bg-swatch-golden border border-light-outline-variant"></button>
+                <button type="button" data-sw="purple" data-sw-label="Light Purple Crystal" aria-label="Light Purple Crystal" aria-pressed="false" class="feat-sw w-5 h-5 rounded-full bg-swatch-purple border border-light-outline-variant"></button>
+                <button type="button" data-sw="pink" data-sw-label="Floral Pink Crystal" aria-label="Floral Pink Crystal" aria-pressed="false" class="feat-sw w-5 h-5 rounded-full bg-swatch-pink border border-light-outline-variant"></button>
+              </div>
+              <div class="flex items-center gap-gutter-xs pt-gutter-xs">
+                <button type="button" class="feat-add-btn flex-1 rounded-full bg-light-primary text-light-on-primary py-gutter-xs font-label text-label-sm hover:bg-rosewood transition-colors duration-state-change">Add to Cart</button>
+                <button type="button" class="feat-view-btn rounded-full bg-warm-champagne border border-light-outline-variant text-light-on-surface px-gutter-sm py-gutter-xs font-label text-label-sm hover:border-light-primary transition-colors duration-state-change">View Product</button>
+              </div>
+            </article>
+
+            <!-- Bracelet -->
+            <article data-prod-cat="bracelet" data-prod-name="Water-Drop Bracelet" data-prod-price="300" data-prod-shade="Golden Crystal" data-prod-key="golden" data-prod-img="../../images/hero_dark_bracelet.jpg" data-prod-desc="Weightless crystal resin droplets arranged in a luminous circle on fine invisible thread." class="feat-card h-full flex flex-col gap-gutter-md">
+              <div class="resin-dark-stage w-full aspect-[4/5] p-gutter-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCQQFR12cK1wjPDLm43fuuAQ27AHlD95Bs5JvWMtYY68NRdeYdXlpNNKG8utV3gF4LCN0dW7-K9tRpeoyvjuDRlwcQyoyF7IwuIalXfGPqA6pZ1aMedHhoCBc9123raLmF4hS1Y6hzfxAFP8PVRh3u46rznGd_Z2oH9b_sCcicMIVHFqZNf_BaAErwdgdbRhlj1X1YioHTXlvR3Cy4xA6cLEzes55bIAsFiPnV4bwmD2mUlya5WYJBn2QiP1f0" alt="Water-Drop Bracelet" class="resin-tint-img feat-img w-full h-full object-contain">
+                <div class="resin-tint-overlay"></div>
+              </div>
+              <div class="flex items-baseline justify-between gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant">
+                <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Bracelet</h3>
+                <span class="font-mono text-mono-price text-light-on-surface tabular-nums" data-design-text-token="mono-price">Rs. 300</span>
+              </div>
+              <p class="feat-shade-text font-body text-body-md text-light-on-surface flex-1" data-design-text-token="body-md">Golden Crystal</p>
+              <div class="flex items-center gap-gutter-xs" role="group" aria-label="Crystal colour options">
+                <button type="button" data-sw="transparent" data-sw-label="White / Clear Crystal" aria-label="White / Clear Crystal" aria-pressed="false" class="feat-sw w-5 h-5 rounded-full bg-swatch-transparent border border-light-outline-variant"></button>
+                <button type="button" data-sw="golden" data-sw-label="Golden Crystal" aria-label="Golden Crystal" aria-pressed="true" class="feat-sw w-5 h-5 rounded-full bg-swatch-golden ring-2 ring-champagne ring-offset-2 ring-offset-dusty-rose border border-light-outline-variant"></button>
+                <button type="button" data-sw="purple" data-sw-label="Light Purple Crystal" aria-label="Light Purple Crystal" aria-pressed="false" class="feat-sw w-5 h-5 rounded-full bg-swatch-purple border border-light-outline-variant"></button>
+                <button type="button" data-sw="pink" data-sw-label="Floral Pink Crystal" aria-label="Floral Pink Crystal" aria-pressed="false" class="feat-sw w-5 h-5 rounded-full bg-swatch-pink border border-light-outline-variant"></button>
+              </div>
+              <div class="flex items-center gap-gutter-xs pt-gutter-xs">
+                <button type="button" class="feat-add-btn flex-1 rounded-full bg-light-primary text-light-on-primary py-gutter-xs font-label text-label-sm hover:bg-rosewood transition-colors duration-state-change">Add to Cart</button>
+                <button type="button" class="feat-view-btn rounded-full bg-warm-champagne border border-light-outline-variant text-light-on-surface px-gutter-sm py-gutter-xs font-label text-label-sm hover:border-light-primary transition-colors duration-state-change">View Product</button>
+              </div>
+            </article>
+
+            <!-- Anklet -->
+            <article data-prod-cat="anklet" data-prod-name="Water-Drop Anklet (Pair)" data-prod-price="300" data-prod-shade="Light Purple Crystal" data-prod-key="purple" data-prod-img="../../images/hero_dark_anklet.jpg" data-prod-desc="Delicate crystal resin droplets on fine transparent thread designed to catch sunlight with every step." class="feat-card h-full flex flex-col gap-gutter-md">
+              <div class="resin-dark-stage w-full aspect-[4/5] p-gutter-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCj4DlBb7nBg7ne6oOP3T_jz2aWQpWcL9vu0wNTZ-oKnJ_0fqtfMCbkQ6EuBNs9DokFTVa3TUpF-61PT3ytQjVEId0obZjXgJ5ICF5bZaOQZDJGc_WvbB-gON2bmyAnqXzo5ztQdy9fdK927hdiT24VRDct7hTfhopYGr70YKBG7D2WBWwKWYG-sp-mUu0QteKir65lqi8_bTB-Cwi4a_nTrdQeEaC6dV6ImPW533hy4vRoA3UViyb1N6Jd" alt="Water-Drop Anklet" class="resin-tint-img feat-img w-full h-full object-contain">
+                <div class="resin-tint-overlay"></div>
+              </div>
+              <div class="flex items-baseline justify-between gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant">
+                <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Anklet (Pair)</h3>
+                <span class="font-mono text-mono-price text-light-on-surface tabular-nums" data-design-text-token="mono-price">Rs. 300</span>
+              </div>
+              <p class="feat-shade-text font-body text-body-md text-light-on-surface flex-1" data-design-text-token="body-md">Light Purple Crystal</p>
+              <div class="flex items-center gap-gutter-xs" role="group" aria-label="Crystal colour options">
+                <button type="button" data-sw="transparent" data-sw-label="White / Clear Crystal" aria-label="White / Clear Crystal" aria-pressed="false" class="feat-sw w-5 h-5 rounded-full bg-swatch-transparent border border-light-outline-variant"></button>
+                <button type="button" data-sw="golden" data-sw-label="Golden Crystal" aria-label="Golden Crystal" aria-pressed="false" class="feat-sw w-5 h-5 rounded-full bg-swatch-golden border border-light-outline-variant"></button>
+                <button type="button" data-sw="purple" data-sw-label="Light Purple Crystal" aria-label="Light Purple Crystal" aria-pressed="true" class="feat-sw w-5 h-5 rounded-full bg-swatch-purple ring-2 ring-champagne ring-offset-2 ring-offset-dusty-rose border border-light-outline-variant"></button>
+                <button type="button" data-sw="pink" data-sw-label="Floral Pink Crystal" aria-label="Floral Pink Crystal" aria-pressed="false" class="feat-sw w-5 h-5 rounded-full bg-swatch-pink border border-light-outline-variant"></button>
+              </div>
+              <div class="flex items-center gap-gutter-xs pt-gutter-xs">
+                <button type="button" class="feat-add-btn flex-1 rounded-full bg-light-primary text-light-on-primary py-gutter-xs font-label text-label-sm hover:bg-rosewood transition-colors duration-state-change">Add to Cart</button>
+                <button type="button" class="feat-view-btn rounded-full bg-warm-champagne border border-light-outline-variant text-light-on-surface px-gutter-sm py-gutter-xs font-label text-label-sm hover:border-light-primary transition-colors duration-state-change">View Product</button>
+              </div>
+            </article>
+
+            <!-- Earrings -->
+            <article data-prod-cat="earrings" data-prod-name="Water-Drop Earrings" data-prod-price="550" data-prod-shade="White / Clear Crystal" data-prod-key="transparent" data-prod-img="../../images/hero_dark_earrings.jpg" data-prod-mask="earrings" data-prod-desc="Featherlight crystal resin droplets suspended on invisible thread from minimalist gold ear hooks." class="feat-card h-full flex flex-col gap-gutter-md">
+              <div class="resin-dark-stage w-full aspect-[4/5] p-gutter-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAHYYVTUVsfq0hi2327TLdNoF60msLHEsG-uB53f3aneh5HOA1dvjjw_yV4WxAUBdzVXosJxF1-YSL4398fmfajAIUf3Uuphy8HylzfhNeOE0xu0DO-OQrgWb7ubik0cpFL2LRyeLuiXjo7U4_9WrmSiv_jE2Zu1K883xkoJiG-AGZLt5kJQR3ckrtFEBbPfF_8hIGc80MTUSmi_lcGWcDPHvNhRvodX3E3dEOD9tE1I-a1yzkCM5Mj7BScpg" alt="Water-Drop Earrings" class="resin-tint-img feat-img w-full h-full object-contain">
+                <div class="resin-tint-overlay resin-tint-mask-earrings"></div>
+              </div>
+              <div class="flex items-baseline justify-between gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant">
+                <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Earrings</h3>
+                <span class="font-mono text-mono-price text-light-on-surface tabular-nums" data-design-text-token="mono-price">Rs. 550</span>
+              </div>
+              <p class="feat-shade-text font-body text-body-md text-light-on-surface flex-1" data-design-text-token="body-md">White / Clear Crystal</p>
+              <div class="flex items-center gap-gutter-xs" role="group" aria-label="Crystal colour options">
+                <button type="button" data-sw="transparent" data-sw-label="White / Clear Crystal" aria-label="White / Clear Crystal" aria-pressed="true" class="feat-sw w-5 h-5 rounded-full bg-swatch-transparent ring-2 ring-champagne ring-offset-2 ring-offset-dusty-rose border border-light-outline-variant"></button>
+                <button type="button" data-sw="golden" data-sw-label="Golden Crystal" aria-label="Golden Crystal" aria-pressed="false" class="feat-sw w-5 h-5 rounded-full bg-swatch-golden border border-light-outline-variant"></button>
+                <button type="button" data-sw="purple" data-sw-label="Light Purple Crystal" aria-label="Light Purple Crystal" aria-pressed="false" class="feat-sw w-5 h-5 rounded-full bg-swatch-purple border border-light-outline-variant"></button>
+                <button type="button" data-sw="pink" data-sw-label="Floral Pink Crystal" aria-label="Floral Pink Crystal" aria-pressed="false" class="feat-sw w-5 h-5 rounded-full bg-swatch-pink border border-light-outline-variant"></button>
+              </div>
+              <div class="flex items-center gap-gutter-xs pt-gutter-xs">
+                <button type="button" class="feat-add-btn flex-1 rounded-full bg-light-primary text-light-on-primary py-gutter-xs font-label text-label-sm hover:bg-rosewood transition-colors duration-state-change">Add to Cart</button>
+                <button type="button" class="feat-view-btn rounded-full bg-warm-champagne border border-light-outline-variant text-light-on-surface px-gutter-sm py-gutter-xs font-label text-label-sm hover:border-light-primary transition-colors duration-state-change">View Product</button>
+              </div>
+            </article>
+
+            <!-- Hijab Pin -->
+            <article data-prod-cat="hijabpin" data-prod-name="Water-Drop Hijab Pin" data-prod-price="250" data-prod-shade="Floral Pink Crystal" data-prod-key="pink" data-prod-img="../../images/hero_dark_hijabpin.jpg" data-prod-mask="hijabpin" data-prod-desc="Smooth, snag-free gold pin crowned with a luminous cluster of glossy crystal resin drops." class="feat-card h-full flex flex-col gap-gutter-md">
+              <div class="resin-dark-stage w-full aspect-[4/5] p-gutter-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAZ1UQ6G859X6XFmArCWISe_AarwImURwLkczb4g41oDIUKDCsprSAGVNo5tKmq17lSWHLgpv3PMZPcx9Yxzq7z5L6LssABo753Xr25sif3WBgizRTQZuggtq72O6byoeUMeQ8aH5kKC5mw8m6S8UrC0qfYYP4NhE4kGvccSlPJAOvVrWFaZBqQsEQqtzf6guH7pzyyt5iBMkm5q6935apHJ-N8k4VcBdCsq12vsjEW4LEM2CxvIcGHiXJp7Q" alt="Water-Drop Hijab Pin" class="resin-tint-img feat-img w-full h-full object-contain">
+                <div class="resin-tint-overlay resin-tint-mask-hijabpin"></div>
+              </div>
+              <div class="flex items-baseline justify-between gap-gutter-xs pt-gutter-xs border-t border-light-outline-variant">
+                <h3 class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Hijab Pin</h3>
+                <span class="font-mono text-mono-price text-light-on-surface tabular-nums" data-design-text-token="mono-price">Rs. 250</span>
+              </div>
+              <p class="feat-shade-text font-body text-body-md text-light-on-surface flex-1" data-design-text-token="body-md">Floral Pink Crystal</p>
+              <div class="flex items-center gap-gutter-xs" role="group" aria-label="Crystal colour options">
+                <button type="button" data-sw="transparent" data-sw-label="White / Clear Crystal" aria-label="White / Clear Crystal" aria-pressed="false" class="feat-sw w-5 h-5 rounded-full bg-swatch-transparent border border-light-outline-variant"></button>
+                <button type="button" data-sw="golden" data-sw-label="Golden Crystal" aria-label="Golden Crystal" aria-pressed="false" class="feat-sw w-5 h-5 rounded-full bg-swatch-golden border border-light-outline-variant"></button>
+                <button type="button" data-sw="purple" data-sw-label="Light Purple Crystal" aria-label="Light Purple Crystal" aria-pressed="false" class="feat-sw w-5 h-5 rounded-full bg-swatch-purple border border-light-outline-variant"></button>
+                <button type="button" data-sw="pink" data-sw-label="Floral Pink Crystal" aria-label="Floral Pink Crystal" aria-pressed="true" class="feat-sw w-5 h-5 rounded-full bg-swatch-pink ring-2 ring-champagne ring-offset-2 ring-offset-dusty-rose border border-light-outline-variant"></button>
+              </div>
+              <div class="flex items-center gap-gutter-xs pt-gutter-xs">
+                <button type="button" class="feat-add-btn flex-1 rounded-full bg-light-primary text-light-on-primary py-gutter-xs font-label text-label-sm hover:bg-rosewood transition-colors duration-state-change">Add to Cart</button>
+                <button type="button" class="feat-view-btn rounded-full bg-warm-champagne border border-light-outline-variant text-light-on-surface px-gutter-sm py-gutter-xs font-label text-label-sm hover:border-light-primary transition-colors duration-state-change">View Product</button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SIGNATURE COLLECTION / COMPLETE YOUR LOOK (Rosewood Pink #B85C78 with White/Ivory Text) -->
+      <section id="complete-look" class="py-section px-gutter-md md:px-page-margin bg-rosewood border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="self-start rounded-full bg-deep-rosewood px-gutter-sm py-1 font-mono text-mono-sm text-white" data-design-text-token="mono-sm">SIGNATURE COLLECTION</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-white" data-design-text-token="headline-lg">
+                Complete Your Look
+              </h2>
+            </div>
+            <a href="#resin-room" class="self-start rounded-full bg-warm-champagne text-light-on-surface px-gutter-md py-gutter-xs font-label text-label-lg hover:bg-blush-nude transition-colors duration-state-change">Create Your Design</a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl">
+            <div class="rounded-lg bg-warm-champagne border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+              <video src="assets/tutorial-complete.mp4" controls playsinline muted loop class="w-full aspect-video object-cover rounded-md"></video>
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div>
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Necklace + Bracelet Pairing</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">White / Clear Crystal duo · Rs. 750</p>
+                </div>
+                <button type="button" data-look-add="Crystal Necklace + Bracelet Duo" data-look-price="750" class="look-add-btn shrink-0 rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-lg hover:bg-rosewood transition-colors duration-state-change">Add to Cart</button>
+              </div>
+            </div>
+
+            <div class="rounded-lg bg-warm-champagne border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+              <video src="assets/tutorial-water-drop.mp4" controls playsinline muted loop class="w-full aspect-video object-cover rounded-md"></video>
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div>
+                  <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">UV Cured Dewdrop Set</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Full 3-Piece Dewdrop Set · Rs. 1,050</p>
+                </div>
+                <button type="button" data-look-add="3-Piece Dewdrop Set (Necklace + Bracelet + Anklet)" data-look-price="1050" class="look-add-btn shrink-0 rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-lg hover:bg-rosewood transition-colors duration-state-change">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. ABOUT THE BRAND (Warm Champagne #F4EAE5) -->
+      <section id="about" class="py-section px-gutter-md md:px-page-margin bg-warm-champagne border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-5 flex items-center justify-center">
+            <div class="resin-dark-stage w-full max-w-md aspect-[4/3] p-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA3qbBqzpGgiqUb977Dw8MejtSYeT6adsnERnn16K-2ww613JLle2oBIek5ReeYRcx9PM7uMCOzF74wIoBaZPRRWjpVw7EPMTBI7NWgqSWWsCCadGjd0F91JoVOVXl3nAUOAkd-CM1g8QVFCsFtC_KHCbd-3EcOTlSxQM0OqzO9lY9fcOSjVrnoAMElRiSDUOj7r8nLPn6N-dX_EeDOqtB3H0c78neiMMV8HagjhCUXeDDVbG4JY4FPWY_bXw" alt="Handcrafted Crystal UV Resin Necklace" class="w-full h-full object-contain">
+            </div>
+          </div>
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">SHABNAM RESIN JEWELLERY STUDIO</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+              Crafted Drop by Drop, Cured in Light
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose" data-design-text-token="body-lg">
+              Every piece in The Resin Room is hand-poured from scratch by Shabnam Resin Jewellery. Tiny, flat-domed drops of crystal-clear UV resin are placed onto near-invisible thread and cured under UV light—creating weightless, glass-like jewellery that rests like morning dew on skin.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. CUSTOMER REVIEWS (Dusty Rose #D6A0AF) -->
+      <section id="reviews" class="py-section px-gutter-md md:px-page-margin bg-dusty-rose border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-light-on-surface" data-design-text-token="mono-sm">VERIFIED WEARERS</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+              Customer Reviews
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+            <article class="rounded-lg bg-warm-champagne border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">★★★★★ · LAHORE</span>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">“The White / Clear Crystal necklace genuinely looks like water droplets floating on my collarbone. So light I forget I’m wearing it.”</p>
+              <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">— Hira S.</span>
+            </article>
+            <article class="rounded-lg bg-warm-champagne border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">★★★★★ · KARACHI</span>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">“Ordered the Floral Pink Crystal bracelet and anklet stack. Arrived neatly packed and catches sunlight like tiny glass crystals.”</p>
+              <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">— Mahnoor K.</span>
+            </article>
+            <article class="rounded-lg bg-warm-champagne border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">★★★★★ · ISLAMABAD</span>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">“The Golden Crystal hijab pin is my daily staple now—delicate, never snags fabric, and pairs with everything.”</p>
+              <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">— Zainab R.</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. INTERACTIVE CART & CHECKOUT (Blush Nude #EAD2D8) -->
+      <section id="cart-checkout" class="py-section px-gutter-md md:px-page-margin bg-blush-nude">
+        <div class="max-w-7xl mx-auto rounded-xl bg-warm-champagne border border-light-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Your Resin Room Bag</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Review your selected or custom-designed crystal pieces before checkout.</p>
+            </div>
+            <span id="cart-total-display" class="font-mono text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">Rs. 0</span>
+          </div>
+
+          <div id="cart-items-container" class="flex flex-wrap gap-gutter-sm">
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Your bag is empty — add any ready-made piece, custom design, or stack above.</span>
+          </div>
+
+          <p id="checkout-status" class="hidden font-body text-body-md text-light-primary" data-design-text-token="body-md"></p>
+
+          <div class="flex flex-wrap items-center justify-end gap-gutter-md pt-gutter-sm border-t border-light-outline-variant">
+            <button id="checkout-btn" type="button" class="inline-flex items-center gap-gutter-sm rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-gutter-sm font-label text-label-lg hover:bg-rosewood transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+              <span data-design-text-token="label-lg">Checkout</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 9. FOOTER (Deep Rosewood #8F405B with Ivory Text & Subtle Champagne Gold Accents) -->
+    <footer class="bg-deep-rosewood text-white py-gutter-xl px-gutter-md md:px-page-margin border-t border-rosewood">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-display text-title-lg text-white" data-design-text-token="title-lg">THE RESIN ROOM · Shabnam Resin Jewellery</span>
+          <p class="font-body text-body-md text-warm-champagne" data-design-text-token="body-md">Discover. Design. Wear.</p>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-full border border-champagne text-white inline-flex items-center justify-center hover:bg-rosewood transition-colors duration-state-change">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+          </a>
+          <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="w-10 h-10 rounded-full border border-champagne text-white inline-flex items-center justify-center hover:bg-rosewood transition-colors duration-state-change">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.74a4.85 4.85 0 0 1-1.01-.05Z"></path></svg>
+          </a>
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 rounded-full border border-champagne text-white inline-flex items-center justify-center hover:bg-rosewood transition-colors duration-state-change">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.87.24-1.46 1.5-1.46h1.6V5a21.4 21.4 0 0 0-2.33-.12c-2.3 0-3.87 1.4-3.87 3.98V11H8v3h2.5v8h3Z"></path></svg>
+          </a>
+          <a href="#featured" class="rounded-full bg-dark-primary text-dark-on-primary px-gutter-md py-gutter-xs font-label text-label-lg hover:bg-warm-champagne transition-colors duration-state-change">
+            Shop Collection
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- PRODUCT QUICK-VIEW MODAL (Interactive 360° 3D Viewer) -->
+  <div id="product-modal" class="hidden fixed inset-0 z-50 bg-dark-surface/80 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="modal-prod-title">
+    <div class="bg-light-surface border border-light-outline-variant rounded-xl max-w-3xl w-full p-gutter-lg md:p-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-xl relative">
+      <button id="modal-close-btn" type="button" aria-label="Close product view" class="absolute top-gutter-md right-gutter-md w-9 h-9 rounded-full border border-light-outline-variant text-light-on-surface inline-flex items-center justify-center hover:border-light-primary z-10">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+
+      <div class="md:col-span-6 relative rounded-lg bg-dark-surface aspect-[4/5] flex items-center justify-center overflow-hidden">
+        <canvas id="modal-three-canvas" aria-label="Interactive 360-degree 3D product view — drag to rotate"></canvas>
+        <div id="modal-3d-fallback" class="hidden w-full h-full flex items-center justify-center p-gutter-md">
+          <div class="resin-tint-wrap w-full h-full flex items-center justify-center">
+            <img id="modal-prod-img" src="https://lh3.googleusercontent.com/aida/ALJJyrAgtuOJKHLxG8uvX9BnTCdiS1MFVPnAqDR_fThMTRSTtipO4zSuBda_z8hgZ4XHisddacwxkzJJDGL7dzfrfnJ2dtOBDWz70IjpaGfUEI_0GX4wD5f9nJyIcB8FJAoL6ElzEXMurRtCn8VXJwT1Rb7Xind1_cdtbaXo0Y8Zz9ZX7ut_qDtURclQqLvkpInZVkrZNMp0k4wdytFngsmk1JCCylNtgmqPB-Wm1qLXrquEY_3Dh6CrTYg43KRiCjE" alt="Product detail" class="resin-tint-img w-full h-full object-contain">
+            <div id="modal-prod-tint" class="resin-tint-overlay"></div>
+          </div>
+        </div>
+        <div class="absolute bottom-gutter-sm left-gutter-sm right-gutter-sm flex items-center justify-between gap-gutter-xs pointer-events-none">
+          <span id="modal-view-badge" class="rounded-full bg-dark-surface-container border border-dark-outline-variant px-gutter-sm py-1 font-mono text-mono-sm text-champagne" data-design-text-token="mono-sm">360° Interactive 3D</span>
+          <button id="modal-reset-view" type="button" class="pointer-events-auto rounded-full bg-dark-surface-container border border-dark-outline-variant px-gutter-sm py-1 font-mono text-mono-sm text-dark-on-surface hover:border-champagne transition-colors duration-state-change" data-design-text-token="mono-sm">
+            Reset Front View
+          </button>
+        </div>
+      </div>
+
+      <div class="md:col-span-6 flex flex-col justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">THE RESIN ROOM</span>
+          <h3 id="modal-prod-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Water-Drop Necklace</h3>
+          <span id="modal-prod-price" class="font-mono text-mono-price text-light-primary tabular-nums" data-design-text-token="mono-price">Rs. 450</span>
+          <p id="modal-prod-desc" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md"></p>
+          <div class="flex flex-col gap-gutter-xs pt-gutter-xs">
+            <span id="modal-prod-shade" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">White / Clear Crystal</span>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" data-modal-sw="transparent" data-modal-label="White / Clear Crystal" aria-label="White / Clear Crystal" class="modal-sw w-6 h-6 rounded-full bg-swatch-transparent ring-2 ring-light-primary ring-offset-2 ring-offset-light-surface border border-light-outline-variant"></button>
+              <button type="button" data-modal-sw="golden" data-modal-label="Golden Crystal" aria-label="Golden Crystal" class="modal-sw w-6 h-6 rounded-full bg-swatch-golden border border-light-outline-variant"></button>
+              <button type="button" data-modal-sw="purple" data-modal-label="Light Purple Crystal" aria-label="Light Purple Crystal" class="modal-sw w-6 h-6 rounded-full bg-swatch-purple border border-light-outline-variant"></button>
+              <button type="button" data-modal-sw="pink" data-modal-label="Pink Crystal" aria-label="Pink Crystal" class="modal-sw w-6 h-6 rounded-full bg-swatch-pink border border-light-outline-variant"></button>
+            </div>
+          </div>
+        </div>
+        <button id="modal-add-btn" type="button" class="w-full rounded-full bg-light-primary text-light-on-primary py-gutter-sm font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+
+</body></html>
